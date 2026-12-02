@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Git & GitHub Interactive Learning</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">G</div>
+        <div>
+          <h1>Git & GitHub Learning</h1>
+          <p>Interactive Beginner Workshop</p>
+        </div>
+      </div>
+      <span class="header-tag">BEGINNER · GUI FIRST</span>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">LEARN BY DOING</span>
+          <h2>เข้าใจ Git ผ่านการทดลอง</h2>
+          <p>
+            ลอง Commit, Push, Pull และ Merge แล้วสังเกตว่าเกิดอะไรขึ้นกับ Local
+            และ Remote Repository
+          </p>
+        </div>
+        <div class="hero-icon">💻 ↔ ☁️</div>
+      </section>
+
+      <nav class="tabs" aria-label="บทเรียน">
+        <a href="#concept">Overview</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#conflict">Conflict</a>
+        <a href="#glossary">Glossary</a>
+      </nav>
+
+      <section id="concept" class="section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">01 · CONCEPT</span>
+            <h2>Git และ GitHub คืออะไร?</h2>
+          </div>
+        </div>
+
+        <div class="concept-grid">
+          <article class="info-card">
+            <div class="info-icon blue">⌘</div>
+            <h3>Git</h3>
+            <p>
+              Version Control System ใช้บันทึกประวัติการเปลี่ยนแปลงของไฟล์
+              และจัดการ Branch สำหรับการพัฒนา
+            </p>
+          </article>
+          <article class="info-card">
+            <div class="info-icon green">☁</div>
+            <h3>GitHub</h3>
+            <p>
+              บริการเก็บ Remote Repository บนอินเทอร์เน็ต เพื่อแชร์ Source Code
+              และทำงานร่วมกันเป็นทีม
+            </p>
+          </article>
+        </div>
+
+        <div class="repository-intro">
+          <div class="repo-intro-card local-intro">
+            <span class="repo-symbol">💻</span>
+            <div>
+              <strong>Local Repository</strong>
+              <p>Git Repository บนเครื่องคอมพิวเตอร์ของเรา</p>
+            </div>
+          </div>
+          <div class="sync-symbol">⇄</div>
+          <div class="repo-intro-card remote-intro">
+            <span class="repo-symbol">☁️</span>
+            <div>
+              <strong>Remote Repository</strong>
+              <p>Git Repository บน GitHub ที่ทีมใช้ร่วมกัน</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="simulator" class="section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">02 · INTERACTIVE</span>
+            <h2>Local vs Remote Simulator</h2>
+            <p class="section-description">
+              กดปุ่มเพื่อทดลอง Git Workflow โดยดู Commit History ของแต่ละฝั่ง
+            </p>
+          </div>
+          <button id="resetBtn" class="btn btn-light">↻ Reset Demo</button>
+        </div>
+
+        <div class="simulator-layout">
+          <aside class="action-panel">
+            <h3>Git Actions</h3>
+            <p class="muted">เลือกคำสั่งที่ต้องการทดลอง</p>
+
+            <button id="commitBtn" class="action-button action-blue">
+              <span class="action-icon">＋</span>
+              <span
+                ><strong>Commit</strong
+                ><small>บันทึกการเปลี่ยนแปลงใน Local</small></span
+              >
+            </button>
+
+            <button id="pushBtn" class="action-button action-green">
+              <span class="action-icon">↑</span>
+              <span
+                ><strong>Push</strong
+                ><small>ส่ง Commit ไปยัง GitHub</small></span
+              >
+            </button>
+
+            <button id="pullBtn" class="action-button action-orange">
+              <span class="action-icon">↓</span>
+              <span
+                ><strong>Pull</strong><small>ดึง Commit จาก GitHub</small></span
+              >
+            </button>
+
+            <button id="mergeBtn" class="action-button action-purple">
+              <span class="action-icon">⇄</span>
+              <span
+                ><strong>Merge</strong
+                ><small>รวม feature เข้ากับ main</small></span
+              >
+            </button>
+
+            <div class="action-divider"></div>
+            <h4>จำลองการทำงานของเพื่อนร่วมทีม</h4>
+            <button id="remoteCommitBtn" class="action-button action-gray">
+              <span class="action-icon">👤</span>
+              <span
+                ><strong>Teammate Push</strong
+                ><small>จำลองเพื่อน Push Commit ขึ้น GitHub</small></span
+              >
+            </button>
+          </aside>
+
+          <div class="repository-panel">
+            <div class="repo-grid">
+              <article class="repo-card local-card">
+                <div class="repo-header">
+                  <div>
+                    <span class="repo-kicker">YOUR COMPUTER</span>
+                    <h3>💻 Local Repository</h3>
+                  </div>
+                  <span class="repo-badge local-badge">LOCAL</span>
+                </div>
+                <div class="branch-block">
+                  <div class="branch-heading">
+                    <strong>main</strong>
+                    <span>Local Branch</span>
+                  </div>
+                  <div id="localMain" class="commit-list"></div>
+                </div>
+                <div class="branch-block">
+                  <div class="branch-heading">
+                    <strong>feature/profile</strong>
+                    <span>Local Branch</span>
+                  </div>
+                  <div id="localFeature" class="commit-list"></div>
+                </div>
+              </article>
+
+              <article class="repo-card remote-card">
+                <div class="repo-header">
+                  <div>
+                    <span class="repo-kicker">GITHUB SERVER</span>
+                    <h3>☁️ Remote Repository</h3>
+                  </div>
+                  <span class="repo-badge remote-badge">REMOTE</span>
+                </div>
+                <div class="branch-block">
+                  <div class="branch-heading">
+                    <strong>origin/main</strong>
+                    <span>Remote Branch</span>
+                  </div>
+                  <div id="remoteMain" class="commit-list"></div>
+                </div>
+                <div class="branch-block">
+                  <div class="branch-heading">
+                    <strong>origin/feature/profile</strong>
+                    <span>Remote Branch</span>
+                  </div>
+                  <div id="remoteFeature" class="commit-list"></div>
+                </div>
+              </article>
+            </div>
+
+            <div class="status-grid">
+              <div class="status-card">
+                <span class="status-dot blue-dot"></span>
+                <div>
+                  <strong>Local Status</strong>
+                  <p id="localStatus">Repositories are synchronized.</p>
+                </div>
+              </div>
+              <div class="status-card">
+                <span class="status-dot green-dot"></span>
+                <div>
+                  <strong>Remote Status</strong>
+                  <p id="remoteStatus">No new remote commits.</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="explanation" class="explanation" aria-live="polite">
+              <strong id="exTitle">Ready to explore!</strong>
+              <p id="exText">
+                เริ่มต้นจาก Local main และ Remote origin/main ที่มี Commit
+                เหมือนกัน ลองกด Commit เพื่อทดลองได้เลย
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow" class="section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">03 · WORKFLOW</span>
+            <h2>ขั้นตอนการทำงานจริง</h2>
+            <p class="section-description">
+              ตัวอย่าง Workflow ที่ใช้ GitHub Desktop, GitHub Website และ VS
+              Code
+            </p>
+          </div>
+        </div>
+
+        <div class="workflow">
+          <div class="workflow-step">
+            <span>01</span><strong>Clone</strong><small>GitHub Desktop</small>
+          </div>
+          <div class="workflow-arrow">→</div>
+          <div class="workflow-step">
+            <span>02</span><strong>Create Branch</strong
+            ><small>GitHub Desktop</small>
+          </div>
+          <div class="workflow-arrow">→</div>
+          <div class="workflow-step">
+            <span>03</span><strong>Edit Files</strong><small>VS Code</small>
+          </div>
+          <div class="workflow-arrow">→</div>
+          <div class="workflow-step">
+            <span>04</span><strong>Commit</strong><small>GitHub Desktop</small>
+          </div>
+          <div class="workflow-arrow">→</div>
+          <div class="workflow-step">
+            <span>05</span><strong>Push</strong><small>GitHub Desktop</small>
+          </div>
+        </div>
+        <div class="workflow second-flow">
+          <div class="workflow-step">
+            <span>06</span><strong>Create PR</strong
+            ><small>GitHub Website</small>
+          </div>
+          <div class="workflow-arrow">→</div>
+          <div class="workflow-step">
+            <span>07</span><strong>Code Review</strong
+            ><small>GitHub Website</small>
+          </div>
+          <div class="workflow-arrow">→</div>
+          <div class="workflow-step">
+            <span>08</span><strong>Merge PR</strong
+            ><small>GitHub Website</small>
+          </div>
+          <div class="workflow-arrow">→</div>
+          <div class="workflow-step">
+            <span>09</span><strong>Pull Latest</strong
+            ><small>GitHub Desktop</small>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>กิจกรรม</th>
+                <th>เครื่องมือ</th>
+                <th>วิธีทำ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Clone Repository</td>
+                <td>GitHub Desktop</td>
+                <td>File → Clone Repository</td>
+              </tr>
+              <tr>
+                <td>Create Branch</td>
+                <td>GitHub Desktop</td>
+                <td>Current Branch → New Branch</td>
+              </tr>
+              <tr>
+                <td>Edit Files</td>
+                <td>VS Code</td>
+                <td>เปิดไฟล์และแก้ไข Source Code</td>
+              </tr>
+              <tr>
+                <td>Commit</td>
+                <td>GitHub Desktop</td>
+                <td>Changes → Summary → Commit</td>
+              </tr>
+              <tr>
+                <td>Push</td>
+                <td>GitHub Desktop</td>
+                <td>กด Push origin</td>
+              </tr>
+              <tr>
+                <td>Create Pull Request</td>
+                <td>GitHub Website</td>
+                <td>Compare changes → Create pull request</td>
+              </tr>
+              <tr>
+                <td>Review / Merge</td>
+                <td>GitHub Website</td>
+                <td>Files changed → Review → Merge pull request</td>
+              </tr>
+              <tr>
+                <td>Pull latest main</td>
+                <td>GitHub Desktop</td>
+                <td>เลือก main → Fetch origin → Pull origin</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="conflict" class="section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">04 · PROBLEM SOLVING</span>
+            <h2>Merge Conflict Simulator</h2>
+            <p class="section-description">
+              ทดลองเมื่อสองคนแก้ไขบรรทัดเดียวกันในไฟล์เดียวกัน
+            </p>
+          </div>
+        </div>
+
+        <div class="conflict-grid">
+          <article class="conflict-card">
+            <span class="conflict-label">MAIN BRANCH</span>
+            <h3>Developer A</h3>
+            <p>แก้ไขไฟล์ <code>greeting.txt</code></p>
+            <pre class="code-sample">Hello team!</pre>
+          </article>
+          <article class="conflict-card">
+            <span class="conflict-label feature-label">FEATURE BRANCH</span>
+            <h3>Developer B</h3>
+            <p>แก้ไขไฟล์เดียวกันเป็นอีกข้อความ</p>
+            <pre class="code-sample">Hello everyone!</pre>
+          </article>
+        </div>
+
+        <div class="conflict-actions">
+          <button id="createConflictBtn" class="btn btn-purple">
+            ⚡ Simulate Conflict
+          </button>
+          <button id="resolveCurrentBtn" class="btn btn-light" disabled>
+            Use Current Change
+          </button>
+          <button id="resolveIncomingBtn" class="btn btn-light" disabled>
+            Use Incoming Change
+          </button>
+          <button id="resolveBothBtn" class="btn btn-light" disabled>
+            Combine Both
+          </button>
+        </div>
+
+        <div id="conflictResult" class="conflict-result">
+          <strong>ยังไม่มี Conflict</strong>
+          <p>กด Simulate Conflict เพื่อเริ่มทดลอง</p>
+        </div>
+      </section>
+
+      <section id="glossary" class="section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">05 · QUICK REFERENCE</span>
+            <h2>Git Glossary</h2>
+          </div>
+        </div>
+        <div class="glossary-grid">
+          <article>
+            <strong>Repository</strong>
+            <p>พื้นที่เก็บไฟล์และประวัติของโปรเจกต์</p>
+          </article>
+          <article>
+            <strong>Branch</strong>
+            <p>เส้นทางการพัฒนาที่แยกออกจาก Branch อื่น</p>
+          </article>
+          <article>
+            <strong>Commit</strong>
+            <p>บันทึกการเปลี่ยนแปลงลงในประวัติ Git</p>
+          </article>
+          <article>
+            <strong>Push</strong>
+            <p>ส่ง Commit จาก Local ไป Remote</p>
+          </article>
+          <article>
+            <strong>Pull</strong>
+            <p>ดึงและรวมการเปลี่ยนแปลงจาก Remote มายัง Local</p>
+          </article>
+          <article>
+            <strong>Pull Request</strong>
+            <p>คำขอให้ตรวจสอบและรวมการเปลี่ยนแปลงบน GitHub</p>
+          </article>
+          <article>
+            <strong>Merge</strong>
+            <p>รวมการเปลี่ยนแปลงจาก Branch หนึ่งไปยังอีก Branch</p>
+          </article>
+          <article>
+            <strong>Conflict</strong>
+            <p>กรณีที่ต้องให้ผู้ใช้ช่วยตัดสินใจว่าจะรวมการแก้ไขอย่างไร</p>
+          </article>
+        </div>
+        <div class="tip-box">
+          <strong>จำง่าย ๆ</strong>
+          <p>
+            Commit = บันทึกในเครื่อง · Push = ส่งขึ้น GitHub · Pull = ดึงจาก
+            GitHub · Merge = รวม Branch
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        Git & GitHub Beginner Training · GUI-first learning material
+      </footer>
+    </main>
+  </body>
+</html>
