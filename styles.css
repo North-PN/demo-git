@@ -116,8 +116,13 @@ a:focus-visible {
 }
 
 .hero-icon {
-  font-size: clamp(35px, 6vw, 65px);
-  white-space: nowrap;
+  width: clamp(120px, 20vw, 220px);
+  flex: 0 0 auto;
+}
+
+.rainbow path {
+  fill: none;
+  stroke-width: 12;
 }
 
 .eyebrow {
